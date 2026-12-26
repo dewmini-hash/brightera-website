@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student LMS | Brightera Education Academy</title>
+  <link rel="icon" type="image/png" href="assets/images/brightera-favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/lms.css" />
+</head>
+<body class="lms-body">
+  <!-- Minimal LMS Header -->
+  <header class="site-header lms-header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Back to Brightera Home">
+        <img src="assets/images/brightera-logo.png" alt="Brightera Education Academy" class="brand__logo" />
+        <span class="lms-badge">Student LMS</span>
+      </a>
+
+      <div class="lms-header__right">
+        <a href="index.html" class="btn btn--outline-light btn--sm">&larr; Main Website</a>
+        <button type="button" class="btn btn--gold btn--sm" id="lms-logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gate / Sign-In View (shown when not authenticated) -->
+  <main id="lms-gate" class="lms-gate">
+    <div class="lms-gate__card">
+      <div class="lms-gate__brand">
+        <span class="eyebrow">Brightera Digital Campus</span>
+        <h1>Student LMS Portal</h1>
+        <p>Access recorded HD lessons, downloadable tute packs, timetables, past-paper clinics, and live class links.</p>
+      </div>
+
+      <form id="lms-login-form" class="lms-login-form">
+        <div class="form-group">
+          <label for="lms-identifier">Registered Phone Number, Email, or Student ID *</label>
+          <input
+            type="text"
+            id="lms-identifier"
+            placeholder="e.g., 077 123 4567 or you@example.com"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn--gold btn--full btn--lg">Enter Student LMS</button>
+        <p class="lms-error" id="lms-login-error" role="alert" hidden></p>
+      </form>
+
+      <div class="lms-gate__divider"><span>New to Brightera?</span></div>
+
+      <a href="index.html#enroll" class="btn btn--outline-navy btn--full">
+        Submit Admission Application to Unlock Access
+      </a>
+      <p class="lms-gate__note">
+        Once you submit the <strong>Register or Request Info</strong> form, your details are saved automatically and your Student LMS access unlocks immediately.
+      </p>
+    </div>
+  </main>
+
+  <!-- Unlocked LMS Dashboard View -->
+  <div id="lms-app" class="lms-app" hidden>
+    <div class="container lms-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="lms-sidebar">
+        <div class="lms-profile">
+          <div class="lms-avatar" id="lms-avatar">BS</div>
+          <div>
+            <strong id="lms-student-name">Student Name</strong>
+            <span id="lms-student-id">BR-2027-0101</span>
+          </div>
+        </div>
+
+        <nav class="lms-nav" aria-label="LMS Navigation">
+          <button type="button" class="lms-nav__btn is-active" data-tab="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard Overview
+          </button>
+          <button type="button" class="lms-nav__btn" data-tab="subjects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            My Subjects &amp; Modules
+          </button>
+          <button type="button" class="lms-nav__btn" data-tab="timetable">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Class Timetable
+          </button>
+          <button type="button" class="lms-nav__btn" data-tab="resources">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Lessons &amp; Study Packs
+          </button>
+          <button type="button" class="lms-nav__btn" data-tab="profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Registration Info
+          </button>
+        </nav>
+
+        <div class="lms-help-box">
+          <h4>Need Help?</h4>
+          <p>Reach Brightera Support anytime:</p>
+          <a href="tel:0772254646">0772254646</a>
+          <a href="mailto:brighteraacademy20@gmail.com">brighteraacademy20@gmail.com</a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="lms-main">
+        <!-- Tab: Overview -->
+        <section class="lms-panel is-active" data-panel="overview">
+          <div class="lms-welcome">
+            <div>
+              <span class="lms-welcome__pill">Access Active • 2027 Intake</span>
+              <h1 id="lms-welcome-title">Welcome back!</h1>
+              <p id="lms-welcome-sub">You are enrolled in your Brightera programme.</p>
+            </div>
+            <div class="lms-welcome__meta">
+              <span id="lms-branch-pill">Colombo Main</span>
+              <strong id="lms-programme-pill">Senior Secondary Level (O/L)</strong>
+            </div>
+          </div>
+
+          <div class="lms-stats">
+            <div class="lms-stat">
+              <span class="lms-stat__label">Enrolled Subjects</span>
+              <strong id="lms-stat-subjects">9</strong>
+            </div>
+            <div class="lms-stat">
+              <span class="lms-stat__label">Recorded Lessons</span>
+              <strong id="lms-stat-lessons">24</strong>
+            </div>
+            <div class="lms-stat">
+              <span class="lms-stat__label">Attendance Goal</span>
+              <strong>100%</strong>
+            </div>
+            <div class="lms-stat">
+              <span class="lms-stat__label">LMS Status</span>
+              <strong class="lms-text-ok">Active</strong>
+            </div>
+          </div>
+
+          <div class="lms-section-head">
+            <h2>Quick Start Subjects</h2>
+            <button type="button" class="link-arrow link-btn" data-goto-tab="subjects">View all &rarr;</button>
+          </div>
+          <div class="lms-subject-grid" id="lms-overview-subjects"></div>
+
+          <div class="lms-section-head">
+            <h2>Latest Announcements</h2>
+          </div>
+          <div class="lms-notices">
+            <article class="lms-notice">
+              <span class="lms-notice__tag">Orientation</span>
+              <h3>2027 Intake Orientation &amp; Welcome Session</h3>
+              <p>Join our live briefing to learn how to access weekly recordings, submit homework, and track monthly test results.</p>
+            </article>
+            <article class="lms-notice">
+              <span class="lms-notice__tag">Study Pack</span>
+              <h3>Printed &amp; Digital Tute Packs Ready</h3>
+              <p>Your introductory notes and past-paper workbooks are now available for collection at your selected branch or below in Lessons &amp; Study Packs.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tab: Subjects -->
+        <section class="lms-panel" data-panel="subjects">
+          <div class="lms-section-head">
+            <div>
+              <span class="eyebrow">Curriculum</span>
+              <h2>My Subjects &amp; Modules</h2>
+            </div>
+          </div>
+          <div class="lms-subject-grid" id="lms-all-subjects"></div>
+        </section>
+
+        <!-- Tab: Timetable -->
+        <section class="lms-panel" data-panel="timetable">
+          <div class="lms-section-head">
+            <div>
+              <span class="eyebrow">2027 Schedule</span>
+              <h2>Weekly Class Timetable</h2>
+            </div>
+          </div>
+          <div class="lms-table-wrap">
+            <table class="lms-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Module / Session</th>
+                  <th>Mode</th>
+                </tr>
+              </thead>
+              <tbody id="lms-timetable-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab: Resources -->
+        <section class="lms-panel" data-panel="resources">
+          <div class="lms-section-head">
+            <div>
+              <span class="eyebrow">Downloads &amp; Replays</span>
+              <h2>Recorded Lessons &amp; Study Packs</h2>
+            </div>
+          </div>
+          <div class="lms-resource-list" id="lms-resource-list"></div>
+        </section>
+
+        <!-- Tab: Profile -->
+        <section class="lms-panel" data-panel="profile">
+          <div class="lms-section-head">
+            <div>
+              <span class="eyebrow">Admissions Record</span>
+              <h2>My Registration Details</h2>
+            </div>
+          </div>
+          <div class="lms-profile-card" id="lms-profile-details"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/lms.js"></script>
+</body>
+</html>
